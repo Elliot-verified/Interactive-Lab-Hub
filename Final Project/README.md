@@ -1,4 +1,44 @@
-# surfcast
+# Surfcast: Kinetic Surf Report
+
+Final project for [Interactive Device Design](https://github.com/FAR-Lab/Developing-and-Designing-Interactive-Devices/), Fall 2026.
+
+1. [Project plan](#1-project-plan)
+2. [Functioning project](#2-functioning-project)
+3. [Documentation of design process](#3-documentation-of-design-process)
+4. [Archive of code and design files](#4-archive-of-code-and-design-files)
+5. [Video demonstrating testing](#5-video-demonstrating-testing)
+
+## 1. Project plan
+
+### Big idea
+
+_To fill in._
+
+### Timeline
+
+_To fill in._
+
+### Parts needed
+
+_To fill in._
+
+### Fall-back plan
+
+_To fill in._
+
+## 2. Functioning project
+
+_To fill in: what the finished device is and how people interact with it._
+
+## 3. Documentation of design process
+
+_To fill in._
+
+## 4. Archive of code and design files
+
+_To fill in: wiring, print settings, assembly and setup steps needed to rebuild the project from scratch. The software documentation follows._
+
+### Software: surfcast
 
 A small command-line tool that pulls surf forecast data for any surf spot:
 wave height, swell height/period/direction, and wind.
@@ -8,7 +48,7 @@ weather APIs. No API key required. Zero runtime dependencies (voice mode
 optionally adds [Vosk](https://alphacephei.com/vosk/) for offline speech recognition,
 and the face-swap stream adds OpenCV).
 
-## Install
+#### Install
 
 ```bash
 pip install git+https://github.com/Elliot-verified/surfcast.git
@@ -22,7 +62,7 @@ cd surfcast
 pip install -e ".[dev]"
 ```
 
-## Usage
+#### Usage
 
 Just run `surfcast` and it will ask you where:
 
@@ -52,7 +92,7 @@ surfcast ask rockaway beach nyc
 surfcast ask "north shore oahu" --days 5
 ```
 
-## Voice mode
+#### Voice mode
 
 On a Raspberry Pi (or any Linux box) with a microphone and speaker, surfcast
 can answer spoken questions with a short surf report:
@@ -90,7 +130,7 @@ surfcast listen --audio clip.wav                         # transcribe a recordin
 Without `piper-tts` installed, surfcast falls back to `espeak-ng` if present.
 Say "quit" to stop.
 
-### Push button
+##### Push button
 
 For a display, wire a push button between a GPIO pin and GND on the Pi and
 surfcast waits for a press instead of a wake phrase. The press asks "Which
@@ -108,7 +148,7 @@ and period on an Adafruit Mini PiTFT after each answer (`pip install
 "surfcast[screen]"`). Both also work in text mode: `surfcast --screen
 --default-spot rockaway` answers for Rockaway when you just press Enter.
 
-### Live page
+##### Live page
 
 `--web 8000` serves one page from whatever machine runs surfcast. Open
 `http://<that machine>:8000/` on anything sharing its network (a phone on
@@ -133,7 +173,7 @@ stable public HTTPS address from whatever network the Pi is on. Nothing is
 stored on the site and nothing polls a server, so there are no usage limits
 to run into. The page shows "Pi: offline" whenever the Pi is unreachable.
 
-### Starting and stopping from the site
+##### Starting and stopping from the site
 
 The page's Start and Stop buttons ask for the demo secret once (remembered
 in the browser) and send it to the Pi's API. The spot box needs no secret:
@@ -164,7 +204,7 @@ it once and survives reboots. While the service runs, start the demo from
 the page rather than by hand, or the two will fight over the button pins
 and the rod port.
 
-### Surf like a pro (face swap)
+##### Surf like a pro (face swap)
 
 Plug a USB webcam into the Pi and the demo can put the face of whoever is
 standing in front of it onto a surfer riding a wave. The clip loops; while
@@ -226,7 +266,7 @@ surfcast remote --port 8080 --faceswap hardware/faceswap/surfer.mp4 --faceswap-c
 while it connects, and hides it when the Pi or the stream is off. The
 systemd unit in `hardware/surfcast-remote.service` has the flags in place.
 
-### Kinetic wave rod
+##### Kinetic wave rod
 
 Plug an ESP32 running the wave-motor sketch into USB and surfcast turns the
 rod once per wave after each answer: a 10 s swell is 6 rpm, a 5 s chop is
@@ -299,7 +339,7 @@ Tue 07:00  4.1ft  3.4ft  13.5s   W          4.3kt   SSW
 Heights are shown in feet and wind in knots in the table; JSON and CSV output
 include both metric source values and converted fields.
 
-## Use as a library
+#### Use as a library
 
 ```python
 from surfcast import fetch_forecast, Spot
@@ -313,7 +353,7 @@ for hour in forecast.daylight():
 `SurfForecastClient` accepts a custom `fetcher` callable, so you can plug in
 caching or a different HTTP library without touching the parsing code.
 
-## Development
+#### Development
 
 ```bash
 pip install -e ".[dev]"
@@ -323,7 +363,7 @@ ruff check . && ruff format --check .
 
 Tests run entirely offline against recorded fixtures in `tests/fixtures/`.
 
-## Notes
+#### Notes
 
 - Open-Meteo marine data is model output (not buoy observations) and is free for
   non-commercial use. See their [terms](https://open-meteo.com/en/terms).
@@ -331,6 +371,10 @@ Tests run entirely offline against recorded fixtures in `tests/fixtures/`.
 - The wind forecast comes from a separate endpoint and is aligned to the marine
   series by timestamp. Hours without wind data show `-`.
 
-## License
+#### License
 
 MIT
+
+## 5. Video demonstrating testing
+
+_To fill in: link to the video._
