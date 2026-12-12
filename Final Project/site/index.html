@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic Surf Report</title>
+<style>
+  html { height: 100%; margin: 0; }
+  body { min-height: 100%; margin: 0; box-sizing: border-box; }  /* grows past the window when the page is tall, so nothing is cut off at the top */
+  body {
+    background: #06111f; color: #f3f6fa;
+    font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+  }
+  main { padding: 4vh 6vw 14vh; max-width: 90vw; }
+  header { color: #5a6b80; font-size: clamp(13px, 1.8vw, 20px); letter-spacing: 0.18em;
+           text-transform: uppercase; margin-bottom: 3vh; }
+  #message {
+    color: #9fb3c8; font-size: clamp(18px, 3vw, 32px); min-height: 1.4em; margin-bottom: 2vh;
+  }
+  /* The typed-spot box: big and centred, right under the message. */
+  #ask { display: flex; gap: 1vw; justify-content: center; align-items: stretch; margin: 0 auto 4vh;
+         width: min(92vw, 720px); }
+  #ask input {
+    flex: 1 1 auto; min-width: 0; background: #0b1a2c; color: #f3f6fa;
+    border: 2px solid #2a3f63; border-radius: 14px; padding: 0.45em 0.8em;
+    font-size: clamp(22px, 3.6vw, 40px); text-align: center;
+  }
+  #ask input:focus { outline: none; border-color: #5ec8ff; }
+  #ask input::placeholder { color: #5a6b80; }
+  #ask button {
+    border: 0; border-radius: 14px; padding: 0 1em; font-size: clamp(22px, 3.6vw, 40px);
+    font-weight: 700; cursor: pointer; color: #06111f; background: #5ec8ff;
+  }
+  #ask input:disabled, #ask button:disabled { opacity: 0.4; cursor: default; }
+  #ask-note { color: #9fb3c8; font-size: clamp(15px, 2vw, 22px); min-height: 1.4em; margin-bottom: 1vh; }
+  #recent { display: flex; gap: 0.6em; justify-content: center; flex-wrap: wrap; margin-bottom: 3vh;
+            min-height: 2em; }
+  #recent button {
+    border: 1px solid #2a3f63; border-radius: 999px; padding: 0.3em 0.9em; cursor: pointer;
+    background: transparent; color: #9fb3c8; font-size: clamp(14px, 1.8vw, 20px);
+  }
+  #recent button:hover { border-color: #5ec8ff; color: #f3f6fa; }
+  #recent button:disabled { opacity: 0.4; cursor: default; }
+  #spot {
+    font-size: clamp(32px, 7vw, 96px); font-weight: 700; letter-spacing: -0.02em;
+    margin: 0 0 1vh;
+  }
+  #height {
+    font-size: clamp(72px, 22vw, 260px); font-weight: 800; line-height: 1; color: #5ec8ff;
+    margin: 0;
+  }
+  .label {
+    color: #9fb3c8; font-size: clamp(16px, 2.5vw, 28px); text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .row { display: flex; gap: 6vw; justify-content: center; margin-top: 4vh; flex-wrap: wrap; }
+  .stat { font-size: clamp(28px, 5vw, 64px); font-weight: 600; }
+  .stat.period { color: #ffc864; }
+  .stat.rod { color: #b9f26d; }
+  #updated { color: #5a6b80; font-size: clamp(12px, 1.6vw, 18px); margin-top: 5vh; }
+  .hidden { display: none; }
+  .idle #report { opacity: 0.35; }
+
+  /* "Surf like a pro": the Pi's face-swap stream, shown next to the report when it is up. */
+  .stage { display: flex; gap: 5vw; justify-content: center; align-items: center; flex-wrap: wrap; }
+  #pro { flex: 1 1 360px; max-width: min(92vw, 760px); }
+  #pro .frame {
+    position: relative; aspect-ratio: 16 / 9; background: #0b1a2c; border: 1px solid #16294a;
+    border-radius: 12px; overflow: hidden;
+  }
+  #pro img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #pro .frame.waiting img { visibility: hidden; }
+  #pro .note {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 1em; color: #9fb3c8; font-size: clamp(14px, 1.8vw, 20px);
+  }
+  #pro .frame.waiting .note { display: flex; }
+  #pro .label { margin-top: 1.5vh; }
+  #pro .small { color: #5a6b80; font-size: clamp(12px, 1.4vw, 16px); margin-top: 0.5vh; }
+  body.pro #spot { font-size: clamp(28px, 5vw, 72px); }
+  body.pro #height { font-size: clamp(64px, 14vw, 180px); }
+  body.pro .stat { font-size: clamp(24px, 3.5vw, 48px); }
+
+  #controls {
+    position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 16px;
+    background: #0b1a2c; border-top: 1px solid #16294a;
+    display: flex; gap: 12px; justify-content: center; align-items: center; flex-wrap: wrap;
+    font-size: 15px; color: #9fb3c8;
+  }
+  #controls input {
+    background: #06111f; color: #f3f6fa; border: 1px solid #2a3f63; border-radius: 6px;
+    padding: 7px 10px; font-size: 15px; width: 13em;
+  }
+  #controls button {
+    border: 0; border-radius: 6px; padding: 8px 16px; font-size: 15px; font-weight: 600;
+    cursor: pointer; color: #06111f; background: #b9f26d;
+  }
+  #controls button.stop { background: #ffc864; }
+  #controls button:disabled { opacity: 0.4; cursor: default; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%;
+         background: #5a6b80; margin-right: 6px; vertical-align: middle; }
+  .dot.on { background: #b9f26d; }
+  .dot.busy { background: #ffc864; }
+  #control-note { min-width: 10em; }
+</style>
+</head>
+<body>
+<main>
+  <header>Kinetic Surf Report</header>
+  <div id="message">Looking for the Pi...</div>
+  <form id="ask" autocomplete="off">
+    <input id="typed" list="spots" placeholder="type a surf spot, e.g. malibu" autocomplete="off" disabled>
+    <datalist id="spots"></datalist>
+    <button id="go" type="submit" disabled>Go</button>
+  </form>
+  <div id="ask-note"></div>
+  <div id="recent"></div>
+  <div class="stage">
+    <section id="report" class="hidden">
+      <h1 id="spot"></h1>
+      <p id="height"></p>
+      <div class="label">wave height today</div>
+      <div class="row">
+        <div><div class="stat period" id="period"></div><div class="label">wave period</div></div>
+        <div><div class="stat rod" id="rod"></div><div class="label">wave rod</div></div>
+      </div>
+    </section>
+    <aside id="pro" class="hidden">
+      <div class="frame waiting">
+        <img id="pro-video" alt="The surf clip, with the face of whoever stands in front of the Pi's webcam on the surfer">
+        <div class="note" id="pro-note">Connecting to the Pi's camera...</div>
+      </div>
+      <div class="label">surf like a pro</div>
+      <div class="small">Stand in front of the Pi's webcam and the surfer gets your face. Nothing is recorded.</div>
+    </aside>
+  </div>
+  <div id="updated"></div>
+</main>
+<footer id="controls">
+  <span><span class="dot" id="pi-dot"></span><span id="pi-state">Pi: checking...</span></span>
+  <input id="secret" type="password" placeholder="demo secret" autocomplete="off">
+  <button id="start" disabled>Start demo</button>
+  <button id="stop" class="stop" disabled>Stop demo</button>
+  <span id="control-note"></span>
+</footer>
+<script>
+  // The Pi's own API, reached over Tailscale Funnel. Nothing is stored on this site.
+  var PI = "https://surfcast-pi.tail3f12c3.ts.net";
+
+  function text(id, value) { document.getElementById(id).textContent = value; }
+
+  // The face-swap stream is an MJPEG <img>. It is (re)connected when the Pi first reports it,
+  // whenever the Pi restarts it ("since" changes), and when the browser gives up on it.
+  var pro = {since: null, quiet: 0};
+
+  function showPro(f) {
+    var aside = document.getElementById("pro");
+    var frame = aside.querySelector(".frame");
+    var img = document.getElementById("pro-video");
+    if (!f || !f.available) {
+      aside.classList.add("hidden");
+      document.body.classList.remove("pro");
+      if (img.getAttribute("src")) img.removeAttribute("src");
+      pro.since = null;
+      return;
+    }
+    aside.classList.remove("hidden");
+    document.body.classList.add("pro");
+    // The Pi counts watchers; if it sees none while we think we are watching, we got cut off.
+    pro.quiet = (pro.since !== null && !f.watchers) ? pro.quiet + 1 : 0;
+    if (pro.since !== f.since || pro.quiet >= 3) {
+      pro.since = f.since;
+      pro.quiet = 0;
+      frame.classList.add("waiting");
+      text("pro-note", "Connecting to the Pi's camera...");
+      img.src = PI + "/faceswap.mjpg?since=" + f.since;
+    }
+  }
+
+  document.getElementById("pro-video").onload = function () {
+    document.querySelector("#pro .frame").classList.remove("waiting");
+  };
+  document.getElementById("pro-video").onerror = function () {
+    document.querySelector("#pro .frame").classList.add("waiting");
+    text("pro-note", "The camera stream dropped. Reconnecting...");
+    pro.since = null;  // the next poll reconnects
+  };
+
+  function showStatus(s) {
+    var report = document.getElementById("report");
+    document.body.classList.toggle("idle", !s.running);
+    showPro(s.faceswap);
+    if (s.spot) {
+      report.classList.remove("hidden");
+      text("spot", s.spot);
+      text("height", s.height_ft == null ? "--" : s.height_ft.toFixed(1) + " ft");
+      text("period", s.period_s == null ? "--" : Math.round(s.period_s) + " s");
+      text("rod", s.rpm == null ? "--" : s.rpm + " rpm");
+      document.title = s.spot + " - Kinetic Surf Report";
+    } else {
+      report.classList.add("hidden");
+      document.title = "Kinetic Surf Report";
+    }
+    text("message", s.message || "");
+    text("updated", s.updated ? "updated " + s.updated + " (Pi time)" : "");
+  }
+
+  function showControl(c, online) {
+    var dot = document.getElementById("pi-dot");
+    var pending = online && ((c.want === "running") !== Boolean(c.running));
+    dot.className = "dot " + (!online ? "" : pending ? "busy" : c.running ? "on" : "");
+    text("pi-state", !online ? "Pi: offline"
+      : pending ? (c.want === "running" ? "Pi: starting the demo..." : "Pi: stopping the demo...")
+      : c.running ? "Pi: demo running" : "Pi: demo stopped");
+    document.getElementById("start").disabled = !online || c.want === "running";
+    document.getElementById("stop").disabled = !online || c.want === "stopped";
+    var canType = online && Boolean(c.running);  // a typed spot needs the demo up
+    var typed = document.getElementById("typed");
+    var wasOff = typed.disabled;
+    typed.disabled = !canType;
+    document.getElementById("go").disabled = !canType;
+    document.querySelectorAll("#recent button").forEach(function (b) { b.disabled = !canType; });
+    if (canType && wasOff) typed.focus();
+  }
+
+  function offline() {
+    showControl({want: "stopped", running: false}, false);
+    showPro(null);
+    document.body.classList.add("idle");
+    text("message", "The Pi is offline right now.");
+  }
+
+  function poll() {
+    fetch(PI + "/status.json", {cache: "no-store"})
+      .then(function (r) { return r.json(); })
+      .then(function (s) { showStatus(s); showControl(s, true); })
+      .catch(offline);
+  }
+
+  function ask(want) {
+    var secret = document.getElementById("secret").value.trim();
+    if (!secret) { text("control-note", "Enter the demo secret first."); return; }
+    localStorage.setItem("demo-secret", secret);
+    text("control-note", "Sending...");
+    fetch(PI + "/control", {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Authorization": "Bearer " + secret},
+      body: JSON.stringify({want: want}),
+    }).then(function (r) {
+      if (r.status === 401) { text("control-note", "Wrong secret."); return; }
+      if (!r.ok) { text("control-note", "The Pi answered " + r.status + "."); return; }
+      text("control-note", want === "running" ? "Starting." : "Stopping.");
+      return r.json().then(function (c) { showControl(c, true); });
+    }).catch(function () { text("control-note", "Could not reach the Pi."); });
+  }
+
+  // Spots asked from this browser, newest first, shown as one-tap buttons under the box.
+  function recentSpots() {
+    try { return JSON.parse(localStorage.getItem("recent-spots") || "[]"); } catch (e) { return []; }
+  }
+
+  function showRecent() {
+    var holder = document.getElementById("recent");
+    holder.textContent = "";
+    var canType = !document.getElementById("typed").disabled;
+    recentSpots().forEach(function (spot) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = spot;
+      b.disabled = !canType;
+      b.onclick = function () { askSpot(spot); };
+      holder.appendChild(b);
+    });
+  }
+
+  function remember(spot) {
+    var spots = recentSpots().filter(function (s) { return s.toLowerCase() !== spot.toLowerCase(); });
+    spots.unshift(spot);
+    localStorage.setItem("recent-spots", JSON.stringify(spots.slice(0, 6)));
+    showRecent();
+  }
+
+  // Anyone can ask: no secret needed. The box empties and keeps focus, ready for the next spot.
+  function askSpot(given) {
+    var typed = document.getElementById("typed");
+    var spot = (given || typed.value).trim();
+    if (!spot) { text("ask-note", "Type a surf spot first."); typed.focus(); return; }
+    text("ask-note", "Asking about " + spot + "...");
+    fetch(PI + "/ask", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({spot: spot}),
+    }).then(function (r) {
+      return r.json().then(function (j) {
+        if (r.ok) { text("ask-note", "Asked about " + j.asked + ". Type another any time."); typed.value = ""; remember(spot); }
+        else { text("ask-note", j.error || ("The Pi answered " + r.status + ".")); }
+        typed.focus();
+      });
+    }).catch(function () { text("ask-note", "Could not reach the Pi."); });
+  }
+
+  // Every spot the Pi knows, so the box suggests names as you type.
+  function loadSpots() {
+    fetch(PI + "/spots", {cache: "no-store"})
+      .then(function (r) { return r.json(); })
+      .then(function (spots) {
+        var list = document.getElementById("spots");
+        list.textContent = "";
+        spots.forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s.name;
+          list.appendChild(o);
+        });
+      })
+      .catch(function () {});
+  }
+
+  document.getElementById("secret").value = localStorage.getItem("demo-secret") || "";
+  document.getElementById("ask").onsubmit = function (e) { e.preventDefault(); askSpot(); };
+  showRecent();
+  loadSpots();
+  document.getElementById("start").onclick = function () { ask("running"); };
+  document.getElementById("stop").onclick = function () { ask("stopped"); };
+  poll();
+  setInterval(poll, 3000);
+</script>
+</body>
+</html>

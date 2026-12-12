@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surfcast"
+version = "0.1.0"
+description = "Pull surf forecast data (swell, wave period, wind) for any surf spot from the command line."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["surf", "forecast", "swell", "waves", "open-meteo", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+    "Topic :: Scientific/Engineering :: Atmospheric Science",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+voice = ["vosk>=0.3.45", "piper-tts>=1.3"]
+button = ["gpiozero>=2", "lgpio; sys_platform == 'linux'"]
+screen = ["adafruit-circuitpython-rgb-display", "adafruit-blinka", "pillow", "lgpio; sys_platform == 'linux'"]
+faceswap = ["opencv-python-headless>=4.8,<5", "numpy"]
+prepare = ["surfcast[faceswap]", "mediapipe>=0.10.9,<=0.10.21"]  # the offline pass over the clip
+
+[project.scripts]
+surfcast = "surfcast.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
