@@ -36,7 +36,108 @@ _To fill in._
 
 ## 4. Archive of code and design files
 
-_To fill in: wiring, print settings, assembly and setup steps needed to rebuild the project from scratch. The software documentation follows._
+This section covers everything physical: the printed parts and their print files, the parts to buy, and the wiring. The software documentation follows it.
+
+### What is in this folder
+
+| Path | What it is |
+| --- | --- |
+| `wave_S_8.6mm.gcode.3mf`, `wave_M_8.6mm.gcode.3mf`, `wave_S_and_M_8.6mm.gcode.3mf` | Ready-to-print files for the wave pieces |
+| `stand_set.gcode.3mf` | Ready-to-print file for one bench stand (motor end and far end) |
+| `stand.py` | Script that generates the stand's two 3D models |
+| `hardware/wave_motor_wifi/wave_motor_wifi.ino` | ESP32 sketch that drives one wave rod over Wi-Fi |
+| `hardware/check_rods.py` | Checks from the laptop that every ESP32 is on the network and reaching the Pi |
+| `hardware/surfcast-remote.service` | systemd unit that restarts the demo after a Pi reboot |
+| `hardware/faceswap/` | Surf clip and face track for the face-swap stream, with its source and licence in `SOURCE.md` |
+| `src/surfcast/`, `tests/`, `pyproject.toml` | The Python package that runs on the Pi, and its tests |
+| `site/` | The live web page |
+| `docs/prints/` | Preview images of the print files, used below |
+
+### 3D-printed parts
+
+All four print files were sliced in Bambu Studio 2.09 for a **Bambu Lab X1 Carbon with a 0.4 mm nozzle**, which is the printer at the makerspace. The makerspace asks for files in `.gcode.3mf` format, so that is what is archived here.
+
+| File | Preview | What it prints | Size of each piece (mm) | Print time | Filament |
+| --- | --- | --- | --- | --- | --- |
+| `wave_S_8.6mm.gcode.3mf` | <img src="docs/prints/wave_S_8.6mm.png" width="120"> | One small wave | 56 x 63 footprint, 180 tall | 1 h 31 min | 44.6 g (14.7 m) |
+| `wave_M_8.6mm.gcode.3mf` | <img src="docs/prints/wave_M_8.6mm.png" width="120"> | One medium wave | 62 x 71 footprint, 180 tall | 1 h 29 min | 47.6 g (15.7 m) |
+| `wave_S_and_M_8.6mm.gcode.3mf` | <img src="docs/prints/wave_S_and_M_8.6mm.png" width="120"> | One small and one medium wave on the same plate | as above | 2 h 32 min | 91.8 g (30.3 m) |
+| `stand_set.gcode.3mf` | <img src="docs/prints/stand_set.png" width="120"> | One stand: motor end and far end | motor end 81 x 70 x 89, far end 63 x 70 x 89 | 2 h 23 min | 95.7 g (31.6 m) |
+
+Print times and filament use are the slicer's estimates stored in each file.
+
+**The wave pieces.** Each wave is a 180 mm long curling-wave profile with a tube along one edge. The tube slides over an 8 mm steel rod, and the rod's rotation is what makes the wave roll. They print standing on end, with no supports. The `8.6mm` in the file names is the bore of that tube: the first print had a bore that did not fit the 8 mm rod, so the bore was opened up to 8.6 mm. The small and medium waves have the same shape and differ in how far the crest reaches from the rod.
+
+**The stand.** One stand holds one rod. The motor end is a box with a plate for a 28BYJ-48 stepper motor (M3 screw holes 35 mm apart) and a cradle for a 608 bearing. The far end is a second bearing cradle with a buttress on each side. Both have 4.5 mm holes in the base for screwing down. The rod centre sits 75 mm above the table. Print one `stand_set` per rod.
+
+**Settings used for every file**
+
+| Setting | Value |
+| --- | --- |
+| Process preset | 0.20mm Standard @BBL X1C |
+| Filament preset | Bambu PLA Basic @BBL X1C |
+| Layer height | 0.2 mm |
+| Walls | 2 |
+| Top / bottom layers | 5 / 3 |
+| Infill | 15 %, grid |
+| Supports | Off |
+| Build plate | Textured PEI |
+| Nozzle / bed temperature | 220 °C / 55 °C |
+
+**To print one.** Open the `.gcode.3mf` in Bambu Studio (or hand it to the makerspace), check that the printer is an X1 Carbon with a 0.4 mm nozzle, a textured PEI plate and PLA loaded, and send it. The file already holds the finished G-code, so nothing needs slicing. To read the raw G-code, rename the file to `.zip`, unzip it, and open `Metadata/plate_1.gcode`.
+
+**To change the stand.** `stand.py` rebuilds the two stand models from the dimensions at the top of the file (rod height, bearing slot, motor hole spacing and so on):
+
+```bash
+pip install numpy trimesh manifold3d
+python3 stand.py        # writes stand_motor_end.3mf and stand_far_end.3mf
+```
+
+Open both in Bambu Studio, slice with the settings above, and export as `.gcode.3mf`.
+
+**Not in this folder yet**
+
+- _The 3D model source for the waves. The print files hold G-code only, so they can be reprinted on an X1 Carbon but not edited or re-sliced for another printer._
+- _A print file for the large (L) wave._
+- _The coupler that joins the motor shaft to the 8 mm rod._
+
+### Parts for one wave rod
+
+These are the parts that the stand design and the motor sketch are built around.
+
+| Part | Quantity | Notes |
+| --- | --- | --- |
+| Printed wave | 1 | From the print files above |
+| Printed stand set | 1 | Motor end and far end |
+| 8 mm x 300 mm steel shaft | 1 | The rod the wave slides onto |
+| 608 bearing (8 mm bore, 22 mm outside, 7 mm wide) | 2 | One drops into each end of the stand |
+| 28BYJ-48 stepper motor, 12 V | 1 | Screws to the motor plate |
+| ULN2003 driver board | 1 | Comes with the motor |
+| ESP32 dev board | 1 | Runs `wave_motor_wifi.ino` |
+| 12 V supply with an inline fuse | 1 | Powers the motor through the driver board |
+| USB-C power for the ESP32 | 1 | Phone charger or laptop |
+| M3 screws and nuts | 2 | Hold the motor to the plate |
+| Shaft coupler, motor shaft to 8 mm rod | 1 | _To fill in: which coupler was used_ |
+
+The whole system also needs a Raspberry Pi, which runs surfcast and sends commands to every ESP32. _To fill in: microphone, speaker, push button, screen and any other parts on the Pi side._
+
+### Wiring for one wave rod
+
+| From | To |
+| --- | --- |
+| ULN2003 IN1 | ESP32 GPIO 16 |
+| ULN2003 IN2 | ESP32 GPIO 17 |
+| ULN2003 IN3 | ESP32 GPIO 18 |
+| ULN2003 IN4 | ESP32 GPIO 19 |
+| ULN2003 `+` | Fused 12 V |
+| ULN2003 `-` | 12 V ground **and** an ESP32 GND pin |
+| ESP32 USB-C socket | 5 V from a charger or laptop |
+
+Never connect 12 V to any ESP32 pin. The motor plugs into the white socket on the ULN2003 board.
+
+To set up a board, fill in the Wi-Fi name and password at the top of `hardware/wave_motor_wifi/wave_motor_wifi.ino`, upload it once over USB, then start surfcast on the Pi with `--motor tcp:5555`. See "Kinetic wave rod" below for the commands, and run `python3 hardware/check_rods.py` on the laptop to confirm each board is connected.
+
+_To fill in: photos of the assembled stand and wiring, and the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
 
 ### Software: surfcast
 
