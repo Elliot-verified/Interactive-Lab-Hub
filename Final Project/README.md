@@ -32,6 +32,28 @@ _To fill in: what the finished device is and how people interact with it._
 
 ## 3. Documentation of design process
 
+### Starting idea and sketches
+
+_To fill in._
+
+### Early prototypes
+
+_To fill in._
+
+### Iterations and what changed
+
+_To fill in._
+
+### User testing
+
+_To fill in._
+
+### What we changed after testing
+
+_To fill in._
+
+### Reflection
+
 _To fill in._
 
 ## 4. Archive of code and design files
