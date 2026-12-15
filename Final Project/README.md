@@ -32,6 +32,10 @@ _To fill in._
 
 _The finished wave on its stand, with a cardboard front hiding the base and a white backdrop behind it._
 
+<img src="docs/process/display.png" width="480" alt="Laptop with a webcam on top showing the Kinetic Surf Report page: Rincon, 5.0 ft wave height, 13 s period, wave rod at 5 rpm, and the face-swap surf video">
+
+_The display: the live page on the laptop, with the webcam on top. Asked about Santa Barbara, it reports Rincon at 5.0 ft with a 13 s period, so the wave rod turns at 5 rpm. On the right is the "Surf like a pro" video with a viewer's face swapped onto the surfer._
+
 _To fill in: what the finished device is and how people interact with it._
 
 ## 3. Documentation of design process
