@@ -10,21 +10,33 @@ Final project for [Interactive Device Design](https://github.com/FAR-Lab/Develop
 
 ## 1. Project plan
 
+This is the plan as originally turned in, with a note under each part on what changed.
+
 ### Big idea
 
-_To fill in._
+A sculpture of waves coming towards the viewer. Under the hood, multiple motors run a conveyor belt. Fixed to the belt is a series of long round rods that span the width of the device. Fixed to the rods are 3D-printed wave shapes that turn with the rods, driven by servos. Depending on how the rods are turned, the "water" can be flat or show waves. The Pi pulls data from the cloud and sets the speed of the belt and which rods to turn, based on the waves the sculpture is set to represent.
+
+**What changed.** The conveyor belt was dropped, because it proved too unwieldy to work with. The waves now sit on rods that spin in place on a fixed stand. Each rod is turned by a stepper motor on an ESP32 instead of a servo, and the Pi sets the rod's speed from the wave period at the chosen surf spot. Several rods were run together in testing, and the demo-day version used one wave. A web page and a face-swap surf video were added near the end.
 
 ### Timeline
 
-_To fill in._
+Work on Monday and Wednesday nights, and finish by December 4th.
 
 ### Parts needed
 
-_To fill in._
+- A conveyor belt
+- More servos to make the rods spin
+- A decision on the structure and what material to build it from
+
+Multiple motors were already in hand, courtesy of Professor Ju.
+
+**What changed.** The final build uses no belt and no servos. The structure is 3D-printed in PLA. The parts actually used are listed under [Parts for one wave rod](#parts-for-one-wave-rod).
 
 ### Fall-back plan
 
-_To fill in._
+A holographic projection of the waves, which would be much easier.
+
+**What changed.** The fall-back I actually took was simpler still: a stationary version of the sculpture, without the conveyor belt.
 
 ## 2. Functioning project
 
