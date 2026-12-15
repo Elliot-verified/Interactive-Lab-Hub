@@ -28,6 +28,10 @@ _To fill in._
 
 ## 2. Functioning project
 
+<img src="docs/process/wave_on_stand.png" width="480" alt="Black 3D-printed wave on a steel rod between two blue printed stand ends, with a cardboard front and a white backdrop">
+
+_The finished wave on its stand, with a cardboard front hiding the base and a white backdrop behind it._
+
 _To fill in: what the finished device is and how people interact with it._
 
 ## 3. Documentation of design process
@@ -198,7 +202,11 @@ Everything talks over a phone hotspot. The Raspberry Pi, the ESP32 on each wave 
 
 The build supports several rods at once, and that was tested. The demo-day version ran a single wave rod.
 
-_To fill in: photos of the assembled stand and wiring, and the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
+<img src="docs/process/bench_build.png" width="480" alt="Black wave on a rod between two blue printed stand ends on a workbench, wired to ULN2003 driver boards and ESP32 boards">
+
+_The build on the bench: the wave on its rod between the two stand ends, with the motor and coupler in the motor end (right), the ULN2003 driver boards and the ESP32s behind. A spare motor with its coupler sits in front._
+
+_To fill in: the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
 
 ### Software: surfcast
 
