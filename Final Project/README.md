@@ -46,11 +46,15 @@ _To add: the initial hand sketches._
 
 **Cardboard.** The first prototype was a cardboard box with notches cut in it to hold a rod. The rod turned in one direction, towards the viewer. I put a small cardboard cutout shaped like a fin on the rod. That cutout inspired the 3D-printed wave: I modelled it to look like a curling wave crashing to the right.
 
+<img src="docs/process/cardboard_prototype.png" width="420" alt="Cardboard box with notches holding two brass rods; a cardboard fin taped to one rod is spinning">
+
+_The cardboard prototype: a box with notches holding the rods, and a cardboard fin taped to one rod, mid-spin._
+
 **First printed wave.** The hole in the first printed wave was too small for the 8 mm rod. I forced it on with a hammer, which dented the rod so badly that the bearing the rod spins in would no longer slide over it. Luckily I had spare rods, and I reprinted the wave with a larger hole (8.6 mm).
 
 **Couplers.** The couplers that join each motor to its rod have to be screwed on, so they need holes for the screws. Getting those right took several reprints.
 
-_To add: photos of the cardboard prototype, the dented rod and the coupler versions._
+_To add: photos of the dented rod and the coupler versions._
 
 ### Iterations and what changed
 
@@ -58,7 +62,7 @@ The project went through many iterations, and it got a little simpler each time.
 
 - **Conveyor belt to fixed rods.** The belt was dropped in favour of rods that spin in place.
 - **Several rods at once.** I did get multiple rods running together, which gives the effect of several waves crashing at once or in quick succession.
-- **Power became the limit.** Each ESP32 needs its own USB-C cable and a reliable power source. On top of that, the 12 V supply I bought needs a 5 V buck converter soldered between it and the stepper drivers.
+- **Power became the limit.** Each ESP32 needs its own USB-C cable and a reliable power source. I had also planned to solder a 5 V buck converter onto the 12 V supply I bought, but the final build did not need it.
 - **One wave for demo day.** I wanted the demo to be extremely simple, the full set was too big, and I had to carry the project to and from work. So the demo used a single wave.
 - **Novelty features.** A single wave answering a request for the surf report felt thin, so near the end I added some sillier features. A website tied to the Raspberry Pi plays a looping video of someone on a surfboard. When a person steps in front of the webcam on my computer, their face is swapped onto the surfer. Some people found that fun.
 
