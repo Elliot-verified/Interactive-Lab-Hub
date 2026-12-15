@@ -212,6 +212,69 @@ _The build on the bench: the wave on its rod between the two stand ends, with th
 
 _To fill in: the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
 
+### How the software works
+
+```mermaid
+flowchart TD
+    mic["Microphone and push button"]
+    typed["Spot typed on the web page"]
+    cam["USB webcam"]
+
+    subgraph PI["Raspberry Pi"]
+        remote["surfcast remote, port 8080<br/>starts and stops the demo,<br/>takes typed spots, serves status and video"]
+        listen["surfcast listen<br/>the demo loop"]
+        voice["voice.py<br/>Vosk speech recognition,<br/>Piper spoken answer"]
+        client["client.py<br/>fetches the forecast"]
+        motor["motor.py<br/>wave period to rod speed,<br/>rpm = 60 / period, kept between 1 and 15"]
+        web["web.py, port 8000<br/>live page and status.json"]
+        screen["screen.py<br/>Mini PiTFT screen"]
+        face["faceswap.py<br/>puts the viewer's face on the surfer"]
+    end
+
+    api[("Open-Meteo<br/>marine and weather APIs")]
+    speaker["Speaker"]
+    site["Public page<br/>site/ on Vercel"]
+
+    subgraph ROD["Wave rod, one or more"]
+        esp["ESP32<br/>wave_motor_wifi.ino"]
+        drv["ULN2003 driver"]
+        stepper["28BYJ-48 stepper"]
+        wave["Printed wave on the rod"]
+    end
+
+    mic --> voice
+    voice -->|spot name| listen
+    typed --> site
+    site -->|HTTPS through Tailscale Funnel| remote
+    remote -->|status and video| site
+    remote -->|launches, passes typed spots| listen
+    listen --> client
+    client --> api
+    api -->|wave height, period, wind| client
+    listen -->|report text| voice
+    voice --> speaker
+    listen --> motor
+    motor -->|rpm commands, TCP 5555 over the hotspot| esp
+    esp --> drv
+    drv --> stepper
+    stepper --> wave
+    listen --> web
+    listen --> screen
+    web -->|status| remote
+    cam --> face
+    face -->|video stream| remote
+```
+
+What happens when someone asks for a surf report:
+
+1. **Ask.** Press the button and say a spot into the microphone, or type a spot on the web page. Speech is recognised on the Pi by Vosk. A typed spot goes from the page to `surfcast remote` on the Pi, which hands it to the running demo.
+2. **Fetch.** `client.py` asks the Open-Meteo marine and weather APIs for that spot's wave height, swell period and wind. No API key is needed.
+3. **Answer.** The Pi speaks a short report through the speaker (Piper), shows the spot, height and period on its small screen, and updates the live page.
+4. **Move.** `motor.py` turns the wave period into a rod speed, one turn per wave: a 10 s swell is 6 rpm and a 5 s chop is 12 rpm. It sends that speed over the hotspot to every ESP32 that has connected on port 5555, and each ESP32 steps its motor through the ULN2003 driver.
+5. **Face swap.** Separately, `faceswap.py` loops the surfer clip, watches the webcam, and swaps in the face of whoever is standing in front of it. `surfcast remote` serves that video to the page.
+
+`surfcast remote` runs as a systemd service, so the demo comes back by itself after the Pi restarts. The public page reaches it through Tailscale Funnel, which gives the Pi a public HTTPS address from whatever network it is on.
+
 ### Software: surfcast
 
 A small command-line tool that pulls surf forecast data for any surf spot:
