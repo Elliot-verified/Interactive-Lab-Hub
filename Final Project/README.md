@@ -230,7 +230,15 @@ The build supports several rods at once, and that was tested. The demo-day versi
 
 _The build on the bench: the wave on its rod between the two stand ends, with the motor and coupler in the motor end (right), the ULN2003 driver boards and the ESP32s behind. A spare motor with its coupler sits in front._
 
-_To fill in: the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
+### Assembling one wave rod
+
+1. Push the coupler firmly onto one end of the rod.
+2. Slide the first bearing onto the rod, up towards the coupler.
+3. Tighten an M3 screw into the coupler to lock it to the rod.
+4. Slide the printed wave onto the rod.
+5. Slide the second bearing onto the rod, after the wave.
+6. Lower the rod into the stand so that each bearing drops into its cradle, with the coupler at the motor end. The bearings slide in easily and let the rod spin freely.
+7. Screw the stepper motor to the motor end of the stand, with its shaft pushed into the coupler.
 
 ### How the software works
 
