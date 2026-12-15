@@ -184,6 +184,16 @@ Never connect 12 V to any ESP32 pin. The motor plugs into the white socket on th
 
 To set up a board, fill in the Wi-Fi name and password at the top of `hardware/wave_motor_wifi/wave_motor_wifi.ino`, upload it once over USB, then start surfcast on the Pi with `--motor tcp:5555`. See "Kinetic wave rod" below for the commands, and run `python3 hardware/check_rods.py` on the laptop to confirm each board is connected.
 
+### Network
+
+Everything talks over a phone hotspot. The Raspberry Pi, the ESP32 on each wave rod, and the laptop (which runs the webcam for the face swap) all join the same hotspot, so the project needs no other Wi-Fi and no cable between the Pi and the rods.
+
+- Put the hotspot's name and password at the top of `wave_motor_wifi.ino` before uploading it.
+- Each ESP32 finds the Pi by name (`raspberrypi.local`). If that lookup fails it falls back to the address in `PI_IP` in the sketch, so update that line if the hotspot gives the Pi a different address.
+- `hardware/check_rods.py` expects an iPhone hotspot (addresses starting `172.20.10.`).
+
+The build supports several rods at once, and that was tested. The demo-day version ran a single wave rod.
+
 _To fill in: photos of the assembled stand and wiring, and the assembly steps (pressing in the bearings, fitting the coupler, fixing the wave on the rod)._
 
 ### Software: surfcast
