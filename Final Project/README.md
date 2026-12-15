@@ -642,4 +642,4 @@ MIT
 
 ## 5. Video demonstrating testing
 
-_To fill in: link to the video._
+Video of the project being tested: <https://youtube.com/shorts/BuNzxMQGDfI>
