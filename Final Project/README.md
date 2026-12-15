@@ -46,7 +46,7 @@ _The finished wave on its stand, with a cardboard front hiding the base and a wh
 
 <img src="docs/process/display.png" width="480" alt="Laptop with a webcam on top showing the Kinetic Surf Report page: Rincon, 5.0 ft wave height, 13 s period, wave rod at 5 rpm, and the face-swap surf video">
 
-_The display: the live page on the laptop, with the webcam on top. Asked about Santa Barbara, it reports Rincon at 5.0 ft with a 13 s period, so the wave rod turns at 5 rpm. On the right is the "Surf like a pro" video with a viewer's face swapped onto the surfer._
+_The display: the live page on the laptop, with the Pi's webcam clipped on top. Asked about Santa Barbara, it reports Rincon at 5.0 ft with a 13 s period, so the wave rod turns at 5 rpm. On the right is the "Surf like a pro" video with a viewer's face swapped onto the surfer._
 
 _To fill in: what the finished device is and how people interact with it._
 
@@ -84,7 +84,7 @@ The project went through many iterations, and it got a little simpler each time.
 - **Several rods at once.** I did get multiple rods running together, which gives the effect of several waves crashing at once or in quick succession.
 - **Power became the limit.** Each ESP32 needs its own USB-C cable and a reliable power source. I had also planned to solder a 5 V buck converter onto the 12 V supply I bought, but the final build did not need it.
 - **One wave for demo day.** I wanted the demo to be extremely simple, the full set was too big, and I had to carry the project to and from work. So the demo used a single wave.
-- **Novelty features.** A single wave answering a request for the surf report felt thin, so near the end I added some sillier features. A website tied to the Raspberry Pi plays a looping video of someone on a surfboard. When a person steps in front of the webcam on my computer, their face is swapped onto the surfer. Some people found that fun.
+- **Novelty features.** A single wave answering a request for the surf report felt thin, so near the end I added some sillier features. A website tied to the Raspberry Pi plays a looping video of someone on a surfboard. When a person steps in front of the webcam (plugged into the Pi and clipped to the top of my laptop), their face is swapped onto the surfer. Some people found that fun.
 
 ### User testing
 
@@ -210,7 +210,7 @@ To set up a board, fill in the Wi-Fi name and password at the top of `hardware/w
 
 ### Network
 
-Everything talks over a phone hotspot. The Raspberry Pi, the ESP32 on each wave rod, and the laptop (which runs the webcam for the face swap) all join the same hotspot, so the project needs no other Wi-Fi and no cable between the Pi and the rods.
+Everything talks over a phone hotspot. The Raspberry Pi, the ESP32 on each wave rod, and the laptop that shows the page all join the same hotspot, so the project needs no other Wi-Fi and no cable between the Pi and the rods.
 
 - Put the hotspot's name and password at the top of `wave_motor_wifi.ino` before uploading it.
 - Each ESP32 finds the Pi by name (`raspberrypi.local`). If that lookup fails it falls back to the address in `PI_IP` in the sketch, so update that line if the hotspot gives the Pi a different address.
@@ -230,7 +230,7 @@ _To fill in: the assembly steps (pressing in the bearings, fitting the coupler, 
 flowchart TD
     mic["Microphone and push button"]
     typed["Spot typed on the web page"]
-    cam["USB webcam"]
+    cam["USB webcam<br/>plugged into the Pi"]
 
     subgraph PI["Raspberry Pi"]
         remote["surfcast remote, port 8080<br/>starts and stops the demo,<br/>takes typed spots, serves status and video"]
