@@ -34,27 +34,52 @@ _To fill in: what the finished device is and how people interact with it._
 
 ### Starting idea and sketches
 
-_To fill in._
+The original idea was a wave sculpture made from 3D-printed parts that moves in step with the actual surf conditions at a surf spot the user chooses.
+
+The first design put the waves on a conveyor belt. At least three waves would rotate towards the viewer to look like they were crashing, while the belt carried them forward. Out of sight, the belt would carry them back to the start.
+
+The conveyor belt proved extremely unwieldy to work with. So I built a first prototype out of cardboard and planned a stationary version that I could build first if all else failed.
+
+_To add: the initial hand sketches._
 
 ### Early prototypes
 
-_To fill in._
+**Cardboard.** The first prototype was a cardboard box with notches cut in it to hold a rod. The rod turned in one direction, towards the viewer. I put a small cardboard cutout shaped like a fin on the rod. That cutout inspired the 3D-printed wave: I modelled it to look like a curling wave crashing to the right.
+
+**First printed wave.** The hole in the first printed wave was too small for the 8 mm rod. I forced it on with a hammer, which dented the rod so badly that the bearing the rod spins in would no longer slide over it. Luckily I had spare rods, and I reprinted the wave with a larger hole (8.6 mm).
+
+**Couplers.** The couplers that join each motor to its rod have to be screwed on, so they need holes for the screws. Getting those right took several reprints.
+
+_To add: photos of the cardboard prototype, the dented rod and the coupler versions._
 
 ### Iterations and what changed
 
-_To fill in._
+The project went through many iterations, and it got a little simpler each time. I kept cutting the more ambitious parts to make room for something I could realistically finish.
+
+- **Conveyor belt to fixed rods.** The belt was dropped in favour of rods that spin in place.
+- **Several rods at once.** I did get multiple rods running together, which gives the effect of several waves crashing at once or in quick succession.
+- **Power became the limit.** Each ESP32 needs its own USB-C cable and a reliable power source. On top of that, the 12 V supply I bought needs a 5 V buck converter soldered between it and the stepper drivers.
+- **One wave for demo day.** I wanted the demo to be extremely simple, the full set was too big, and I had to carry the project to and from work. So the demo used a single wave.
+- **Novelty features.** A single wave answering a request for the surf report felt thin, so near the end I added some sillier features. A website tied to the Raspberry Pi plays a looping video of someone on a surfboard. When a person steps in front of the webcam on my computer, their face is swapped onto the surfer. Some people found that fun.
 
 ### User testing
 
-_To fill in._
+**Before demo day.** I tested the project with some friends. That is when I realised that the trouble with the conveyor belt and with chaining several ESP32s together had left the project feeling somewhat barren.
 
-### What we changed after testing
+**Demo day.** Many classmates tried it. The face swap did not perform well, because the room did not match the conditions I had tested in. Without realising it, I had set up in a darker part of the classroom, and the face detection struggled with poorly lit faces.
 
-_To fill in._
+_To add: how many people tested, what they were asked to do, and anything they said._
+
+### What I changed after testing
+
+- After the test with friends, I added the last-minute software features (the surfer video and the face swap) to make the project more fun.
+- During demo day, I shone a flashlight on people or turned up the screen brightness so that their faces were lit well enough for the model to find them.
 
 ### Reflection
 
-_To fill in._
+**With another two weeks,** I would lean into physical parts that are easier to work with and still make for an interesting and useful experience. Specifically, I would use servos to point at cutouts showing set surf conditions: high or low tide, surf height, period, and a rating for how clean the waves are. I would also put more into presentation. The project looked poor because I spent too much effort on technical problems that I never fully solved.
+
+**Starting over,** I would test the interaction with users along the way. After each new feature I would check whether it sparked new ideas or showed up a behaviour I did not expect while building.
 
 ## 4. Archive of code and design files
 
