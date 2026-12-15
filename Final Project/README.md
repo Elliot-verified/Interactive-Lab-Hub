@@ -40,6 +40,16 @@ A holographic projection of the waves, which would be much easier.
 
 ## 2. Functioning project
 
+The finished device is a kinetic wave sculpture paired with a display. The display is a web page, hosted on Vercel at <https://kinetic-surf-report.vercel.app/>.
+
+To use it:
+
+1. Type a surf spot, such as Malibu, into the page.
+2. The page shows that spot's wave height, its wave period, and the speed in rotations per minute for the wave rod in the sculpture.
+3. The wave rod starts to spin at that speed.
+
+The same page shows the "Surf like a pro" video: stand in front of the webcam and your face is swapped onto the surfer.
+
 <img src="docs/process/wave_on_stand.png" width="480" alt="Black 3D-printed wave on a steel rod between two blue printed stand ends, with a cardboard front and a white backdrop">
 
 _The finished wave on its stand, with a cardboard front hiding the base and a white backdrop behind it._
@@ -47,8 +57,6 @@ _The finished wave on its stand, with a cardboard front hiding the base and a wh
 <img src="docs/process/display.png" width="480" alt="Laptop with a webcam on top showing the Kinetic Surf Report page: Rincon, 5.0 ft wave height, 13 s period, wave rod at 5 rpm, and the face-swap surf video">
 
 _The display: the live page on the laptop, with the Pi's webcam clipped on top. Asked about Santa Barbara, it reports Rincon at 5.0 ft with a 13 s period, so the wave rod turns at 5 rpm. On the right is the "Surf like a pro" video with a viewer's face swapped onto the surfer._
-
-_To fill in: what the finished device is and how people interact with it._
 
 ## 3. Documentation of design process
 
